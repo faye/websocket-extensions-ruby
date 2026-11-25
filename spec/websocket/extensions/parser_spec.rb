@@ -121,8 +121,8 @@ describe WebSocket::Extensions::Parser do
       expect(serialize "a", "b" => 42).to eq 'a; b=42'
     end
 
-    it "serializes a quoted param" do
-      expect(serialize "a", "b" => "hi, there").to eq 'a; b="hi, there"'
+    it "refuses to serialize a non-token param" do
+      expect { serialize "a", "b" => "hi, there" }.to raise_error(WebSocket::Extensions::Parser::ParseError)
     end
 
     it "serializes multiple params" do

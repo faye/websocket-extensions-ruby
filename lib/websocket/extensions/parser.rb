@@ -50,7 +50,7 @@ module WebSocket
 
     class Parser
       TOKEN    = /([!#\$%&'\*\+\-\.\^_`\|~0-9A-Za-z]+)/
-      NOTOKEN  = /([^!#\$%&'\*\+\-\.\^_`\|~0-9A-Za-z])/
+      NOTOKEN  = /[^!#\$%&'\*\+\-\.\^_`\|~0-9A-Za-z]/
       QUOTED   = /"((?:\\[\x00-\x7f]|[^\x00-\x08\x0a-\x1f\x7f"\\])*)"/
       NUMBER   = /\A-?(0|[1-9][0-9]*)(\.[0-9]+)?\z/
 
@@ -119,7 +119,7 @@ module WebSocket
           when Numeric then values.push(key + '=' + value.to_s)
           else
             if value =~ NOTOKEN
-              values.push(key + '="' + value.gsub(/"/, '\"') + '"')
+              raise ParseError, "Invalid Sec-WebSocket-Extensions parameter value: #{ value }"
             else
               values.push(key + '=' + value)
             end
